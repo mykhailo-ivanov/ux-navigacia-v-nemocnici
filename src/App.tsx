@@ -16,10 +16,8 @@ function App() {
   const [query, setQuery] = useState('')
   const [searchedQuery, setSearchedQuery] = useState('')
   const [searchError, setSearchError] = useState('')
-
   const headingRef = useRef<HTMLHeadingElement>(null)
 
-  // Navigation between screens
   const go = (next: Screen) => {
     setHistory((items) => [...items, screen])
     setScreen(next)
@@ -27,9 +25,7 @@ function App() {
 
   const back = () => {
     const previous = history.at(-1)
-
     if (!previous) return
-
     setHistory((items) => items.slice(0, -1))
     setScreen(previous)
   }
@@ -42,16 +38,13 @@ function App() {
     setSearchError('')
   }
 
-  // Move keyboard focus to the new screen heading
   useEffect(() => {
     headingRef.current?.focus()
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [screen])
 
-  // Search for a hospital department
   const submitSearch = (event: FormEvent) => {
     event.preventDefault()
-
     const normalized = query.trim().toLocaleLowerCase('sk')
 
     if (!normalized) {
@@ -72,7 +65,6 @@ function App() {
 
   return (
     <div className="app">
-      {/* Header */}
       <header className="topbar">
         <button
           className="brand"
@@ -82,24 +74,19 @@ function App() {
           <span className="brand__mark">
             <Icon name="building" size={24} />
           </span>
-
           <span>
             <strong>Nemocnica</strong>
             <small>Navigácia v budove</small>
           </span>
         </button>
 
-        <button
-          className="topbar__help"
-          onClick={() => go('help')}
-        >
+        <button className="topbar__help" onClick={() => go('help')}>
           <Icon name="help" size={20} />
           <span>Potrebujem pomoc</span>
         </button>
       </header>
 
       <main className="main" id="main-content">
-        {/* Page heading and back navigation */}
         <div className="page-head">
           {titlesWithBack && history.length > 0 && (
             <button
@@ -122,7 +109,6 @@ function App() {
         </div>
 
         <section className="screen" aria-live="polite">
-          {/* 01: Home */}
           {screen === 'home' && (
             <div className="home-layout">
               <div className="hero-card">
@@ -130,7 +116,6 @@ function App() {
                   <div className="hospital-art">
                     <Icon name="building" size={82} />
                   </div>
-
                   <span className="art-route" />
                   <span className="art-dot art-dot--one" />
                   <span className="art-dot art-dot--two" />
@@ -149,10 +134,7 @@ function App() {
                     vás prevedieme nemocnicou krok za krokom.
                   </p>
 
-                  <Button
-                    onClick={() => go('search')}
-                    icon="search"
-                  >
+                  <Button onClick={() => go('search')} icon="search">
                     Nájsť oddelenie
                   </Button>
                 </div>
@@ -163,9 +145,7 @@ function App() {
                   className="quick-card"
                   onClick={() => go('search')}
                 >
-                  <span>
-                    <Icon name="search" />
-                  </span>
+                  <span><Icon name="search" /></span>
                   <strong>Vyhľadať cieľ</strong>
                   <small>Podľa názvu oddelenia</small>
                 </button>
@@ -174,9 +154,7 @@ function App() {
                   className="quick-card"
                   onClick={() => go('help')}
                 >
-                  <span>
-                    <Icon name="help" />
-                  </span>
+                  <span><Icon name="help" /></span>
                   <strong>Pomoc a informácie</strong>
                   <small>Informácie o pomoci v budove</small>
                 </button>
@@ -184,24 +162,17 @@ function App() {
             </div>
           )}
 
-          {/* 02: Search */}
           {screen === 'search' && (
             <div className="narrow">
               <p className="lead">
                 Zadajte názov ambulancie, oddelenia alebo lekára.
               </p>
 
-              <form
-                onSubmit={submitSearch}
-                className="search-form"
-              >
-                <label htmlFor="department">
-                  Názov oddelenia
-                </label>
+              <form onSubmit={submitSearch} className="search-form">
+                <label htmlFor="department">Názov oddelenia</label>
 
                 <div className="search-field">
                   <Icon name="search" size={22} />
-
                   <input
                     id="department"
                     autoFocus
@@ -261,7 +232,6 @@ function App() {
             </div>
           )}
 
-          {/* 03: Search results */}
           {screen === 'results' && (
             <div className="narrow">
               <p className="results-count">
@@ -287,10 +257,7 @@ function App() {
                 </button>
               ) : (
                 <div className="empty-state">
-                  <span>
-                    <Icon name="search" size={34} />
-                  </span>
-
+                  <span><Icon name="search" size={34} /></span>
                   <h2>Nenašli sme žiadne oddelenie</h2>
 
                   <p>
@@ -313,15 +280,11 @@ function App() {
             </div>
           )}
 
-          {/* 04: Destination */}
           {screen === 'destination' && (
             <div className="content-grid">
               <div className="destination-card">
                 <div className="destination-card__head">
-                  <span>
-                    <Icon name="building" size={32} />
-                  </span>
-
+                  <span><Icon name="building" size={32} /></span>
                   <div>
                     <p>Vaším cieľom je</p>
                     <h2>Kardiologická ambulancia</h2>
@@ -366,17 +329,13 @@ function App() {
                   Trasa vedie výťahom B
                 </p>
 
-                <Button
-                  onClick={() => go('route')}
-                  icon="arrow"
-                >
+                <Button onClick={() => go('route')} icon="arrow">
                   Zobraziť trasu
                 </Button>
               </div>
             </div>
           )}
 
-          {/* 05: Original route */}
           {screen === 'route' && (
             <div className="content-grid content-grid--map">
               <RouteDiagram />
@@ -420,7 +379,6 @@ function App() {
             </div>
           )}
 
-          {/* 06: Navigation */}
           {screen === 'navigation' && (
             <div className="navigation-layout">
               <Progress current={1} total={3} />
@@ -456,7 +414,6 @@ function App() {
             </div>
           )}
 
-          {/* 07: Elevator */}
           {screen === 'elevator' && (
             <div className="navigation-layout">
               <Progress current={2} total={3} />
@@ -496,17 +453,13 @@ function App() {
             </div>
           )}
 
-          {/* 08: Arrival */}
           {screen === 'arrival' && (
             <div className="arrival">
               <div className="arrival__check">
                 <Icon name="check" size={58} />
               </div>
 
-              <p className="eyebrow">
-                Navigácia dokončená
-              </p>
-
+              <p className="eyebrow">Navigácia dokončená</p>
               <h2>Ste na mieste</h2>
 
               <p>
@@ -525,14 +478,10 @@ function App() {
             </div>
           )}
 
-          {/* 09: Route problem */}
           {screen === 'problem' && (
             <div className="narrow">
               <div className="warning-hero">
-                <span>
-                  <Icon name="warning" size={34} />
-                </span>
-
+                <span><Icon name="warning" size={34} /></span>
                 <div>
                   <h2>Čo sa stalo?</h2>
                   <p>Pomôžeme vám nájsť inú trasu.</p>
@@ -545,25 +494,19 @@ function App() {
                 aria-label="Typ problému"
               >
                 <button onClick={() => go('location')}>
-                  <span>
-                    <Icon name="elevator" />
-                  </span>
+                  <span><Icon name="elevator" /></span>
                   <strong>Výťah B nefunguje</strong>
                   <Icon name="arrow" />
                 </button>
 
                 <button onClick={() => go('location')}>
-                  <span>
-                    <Icon name="warning" />
-                  </span>
+                  <span><Icon name="warning" /></span>
                   <strong>Chodba je uzavretá</strong>
                   <Icon name="arrow" />
                 </button>
 
                 <button onClick={() => go('location')}>
-                  <span>
-                    <Icon name="route" />
-                  </span>
+                  <span><Icon name="route" /></span>
                   <strong>Neviem pokračovať</strong>
                   <Icon name="arrow" />
                 </button>
@@ -571,23 +514,18 @@ function App() {
             </div>
           )}
 
-          {/* 10: Location confirmation */}
           {screen === 'location' && (
             <div className="content-grid content-grid--location">
               <div className="location-map">
                 <div className="location-map__pulse">
                   <Icon name="location" size={34} />
                 </div>
-
                 <span>Výťah B</span>
                 <small>Prízemie · Pavilón B</small>
               </div>
 
               <div className="route-summary">
-                <p className="eyebrow">
-                  Kontrola polohy
-                </p>
-
+                <p className="eyebrow">Kontrola polohy</p>
                 <h2>Ste pred výťahom B?</h2>
 
                 <p>
@@ -612,7 +550,6 @@ function App() {
             </div>
           )}
 
-          {/* 11: Route type */}
           {screen === 'routeType' && (
             <div className="narrow narrow--wide">
               <p className="lead">
@@ -657,7 +594,6 @@ function App() {
             </div>
           )}
 
-          {/* 12: Alternative route */}
           {screen === 'newRoute' && (
             <div className="content-grid content-grid--map">
               <RouteDiagram detour />
@@ -696,7 +632,6 @@ function App() {
             </div>
           )}
 
-          {/* 13: Detour instructions */}
           {screen === 'detour' && (
             <div className="navigation-layout">
               <Progress current={1} total={3} />
@@ -743,13 +678,10 @@ function App() {
             </div>
           )}
 
-          {/* 14: Unavailable route */}
           {screen === 'unavailable' && (
             <div className="narrow">
               <div className="unavailable-card">
-                <span>
-                  <Icon name="warning" size={42} />
-                </span>
+                <span><Icon name="warning" size={42} /></span>
 
                 <h2>
                   Bezpečná trasa momentálne nie je dostupná
@@ -782,7 +714,6 @@ function App() {
             </div>
           )}
 
-          {/* 15: Assistance */}
           {screen === 'help' && (
             <div className="content-grid">
               <div className="help-card">
@@ -799,7 +730,6 @@ function App() {
 
                 <div className="notice" role="note">
                   <Icon name="help" size={22} />
-
                   <p>
                     Toto je ukážkový prototyp s modelovými
                     údajmi. Ak potrebujete pomoc, obráťte
