@@ -17,6 +17,7 @@ function App() {
   const [searchedQuery, setSearchedQuery] = useState('')
   const [searchError, setSearchError] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const previousScreen = useRef(screen)
 
   const go = (next: Screen) => {
     setHistory((items) => [...items, screen])
@@ -39,6 +40,8 @@ function App() {
   }
 
   useEffect(() => {
+    if (previousScreen.current === screen) return
+    previousScreen.current = screen
     headingRef.current?.focus()
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [screen])
