@@ -68,6 +68,18 @@ V predchádzajúcej etape bolo testovaných päť účastníkov na digitálnom p
 
 **Tieto výsledky nie sú výsledkami nového používateľského testovania implementovanej React aplikácie.**
 
+### Úpravy po exporte z Figma Make
+
+Po exporte React projektu bola upravená konfigurácia `vite.config.ts`, aby aplikácia fungovala samostatne bez interných súborov Figma Make.
+
+V súbore `src/index.css` boli obnovené chýbajúce pravidlá responzívneho rozloženia pre hlavičku, karty, formuláre a navigačné diagramy.
+
+V `src/App.tsx` boli upravené texty na obrazovke pomoci, aby prototyp neuvádzal fiktívne telefónne číslo ako reálny kontakt.
+
+Funkčnosť aplikácie bola overená lokálne. Responzívne zobrazenie bolo skontrolované pri šírkach 390 px a 1280 px. Kontrola TypeScriptu a produkčná zostava prešli úspešne.
+
+Zmeny sú zaznamenané v histórii Git repozitára.
+
 ## Kritická reflexia
 
 **Pôvodné rozhodnutie, ktoré sa ukázalo ako nesprávne:**
@@ -104,9 +116,9 @@ Scenáre som skontroloval v interaktívnej verzii. Figma Make uviedol úspešnú
 
 ## Videoprezentácia
 
-YouTube (Unlisted): https://youtu.be/CA9DAvrRnEg
+**YouTube (Unlisted):** https://youtu.be/CA9DAvrRnEg
 
-Videoprezentácia v dĺžke najviac 3 minúty má ukázať hlavný scenár S01, problémový scenár S02 vrátane nedostupnej trasy alebo pomoci a responzívne zobrazenie aplikácie na mobilnej a väčšej obrazovke.
+Videoprezentácia trvá 2 minúty a 30 sekúnd. Demonštruje hlavný scenár S01, problémový scenár S02 s bezbariérovou obchádzkou cez chodbu C, nedostupnosť trasy a získanie pomoci. Zároveň ukazuje responzívne zobrazenie aplikácie na mobilnej a desktopovej obrazovke.
 
 ## Nepovinné podklady
 
