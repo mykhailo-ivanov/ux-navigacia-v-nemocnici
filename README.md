@@ -104,7 +104,7 @@ Scenáre som skontroloval v interaktívnej verzii. Figma Make uviedol úspešnú
 
 ## Videoprezentácia
 
-**YouTube (Unlisted):** [DOPLNIŤ ODKAZ NA VIDEO]
+YouTube (Unlisted): https://youtu.be/CA9DAvrRnEg
 
 Videoprezentácia v dĺžke najviac 3 minúty má ukázať hlavný scenár S01, problémový scenár S02 vrátane nedostupnej trasy alebo pomoci a responzívne zobrazenie aplikácie na mobilnej a väčšej obrazovke.
 
